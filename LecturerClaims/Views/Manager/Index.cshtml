@@ -1,0 +1,70 @@
+﻿@model IEnumerable<LecturerClaims.Models.Claim>
+
+<div class="container">
+    <h2>Manager - Pending Claims</h2>
+
+   
+    <hr />
+    <div class="alert alert-info">
+        <p><strong>Note:</strong> Claims with a total amount of ≤ 5000 and hours worked ≤ 40 will be automatically approved. Otherwise, they will be sent for review.</p>
+    </div>
+
+    <!-- Claims Table Section -->
+    <div class="claims-display">
+        <h3>Pending Claims</h3>
+        <table class="table">
+            <thead>
+                <tr>
+                    <!-- Table headers -->
+                    <th>Claim ID</th>
+                    <th>Hours Worked</th>
+                    <th>Hourly Rate</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Any())
+                {
+                    <!-- Loop through each claim in the model and display the details -->
+                    @foreach (var claim in Model)
+                    {
+                        <tr>
+                            <td>@claim.ClaimId</td>
+                            <td>@claim.HoursWorked</td>
+                            <td>@claim.HourlyRate</td>
+                            <td>@claim.Status</td>
+                            <td>
+                                <!-- Approve button form -->
+                                <form asp-action="Approve" method="post" class="d-inline">
+                                    <input type="hidden" name="id" value="@claim.ClaimId" />
+                                    <button type="submit" class="btn btn-success">Approve</button>
+                                </form>
+                                <!-- Reject button form -->
+                                <form asp-action="Reject" method="post" class="d-inline">
+                                    <input type="hidden" name="id" value="@claim.ClaimId" />
+                                    <button type="submit" class="btn btn-danger">Reject</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <!-- Display a message if there are no pending claims -->
+                    <tr>
+                        <td colspan="5" class="text-center">No pending claims available.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    @if (TempData["Error"] != null)
+    {
+        <!-- Display an error message if there is an error in TempData -->
+        <div class="alert alert-danger">
+            @TempData["Error"]
+        </div>
+    }
+</div>

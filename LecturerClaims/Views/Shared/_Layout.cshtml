@@ -1,0 +1,115 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - LecturerClaims</title>
+    <link rel="stylesheet" href="~/css/styles.css" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/LecturerClaims.styles.css" asp-append-version="true" />
+    <style>
+        
+        .btn-bordered {
+            border: 2px solid #007bff; 
+            border-radius: 5px; 
+            background-color: transparent; 
+            color: #007bff; 
+            transition: background-color 0.3s, color 0.3s; 
+        }
+
+            .btn-bordered:hover {
+                background-color: #007bff; 
+                color: white;
+            }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-light bg-white border-bottom box-shadow mb-3">
+            <div class="container-fluid">
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">LecturerClaims</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        
+                        <li class="nav-item">
+                            <a class="nav-link dropdown-toggle text-dark" id="hrDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                HR
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="hrDropdown">
+                                <li><a class="dropdown-item btn-bordered" asp-controller="HR" asp-action="Dashboard">Add Users</a></li>
+                                <li><a class="dropdown-item btn-bordered" asp-controller="HR" asp-action="GenerateInvoices">Generate Invoices</a></li>
+                                <li><a class="dropdown-item btn-bordered" asp-controller="HR" asp-action="AllLecturers">View Lecturers</a></li>
+                                
+                                
+
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-dark" id="lecturerDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Lecturer
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="lecturerDropdown">
+                                <li><a class="dropdown-item btn-bordered" asp-area="" asp-controller="LecturerClaims" asp-action="SearchLecturer">Submit Claim</a></li>
+
+                                <li><a class="dropdown-item btn-bordered" asp-area="" asp-controller="LecturerClaims" asp-action="Track">Track Claims</a></li>
+                                
+                                                               
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-dark" id="managerDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Manager
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="managerDropdown">
+                                <li><a class="dropdown-item btn-bordered" asp-area="" asp-controller="Manager" asp-action="Index">Manager</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-dark" id="coordinatorDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Coordinator
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="coordinatorDropdown">
+                                <li><a class="dropdown-item btn-bordered" asp-area="" asp-controller="Coordinator" asp-action="Index">Coordinator</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-dark" id="DisplayDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Display
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="DisplayDropdown">
+                                <li class="nav-item">
+                                    <a class="dropdown-item btn-bordered" asp-controller="LecturerClaims" asp-action="Index">Claims</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="dropdown-item btn-bordered" asp-controller="Coordinator" asp-action="CoordinatorTables">Coordinators Table</a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a class="dropdown-item btn-bordered" asp-controller="Manager" asp-action="ManagerTables">Manager Table</a>
+                                </li>
+                            </ul>
+                        </li>
+
+                    </ul>
+                    
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

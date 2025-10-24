@@ -1,0 +1,56 @@
+﻿@model IEnumerable<LecturerClaims.Models.Claim>
+
+@{
+    ViewData["Title"] = "Track Your Claims";
+}
+
+<div class="container">
+    <!-- Display the heading for the page -->
+    <h1>Track Your Claims</h1>
+
+    <!-- Form to enter the lecturer ID -->
+    <form method="get" asp-action="Track" class="form-group">
+        <label for="lecturerId">Enter Your Lecturer ID:</label>
+        <input type="number" id="lecturerId" name="lecturerId" class="form-control" required />
+        <button type="submit" class="btn" style="margin-top: 20px;">Track Claims</button> 
+    </form>
+
+    <!-- Check if there are any claims to display -->
+    @if (Model != null && Model.Any())
+    {
+        <!-- Display the heading for the claims table -->
+        <h3>Your Claims</h3>
+        <!-- Table to display the claims -->
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Claim ID</th>
+                    <th>Hours Worked</th>
+                    <th>Hourly Rate</th>
+                    <th>Status</th>
+                    <th>Submitted Date</th>
+                    <th>Claim Amount</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Loop through each claim and display the details in a table row -->
+                @foreach (var claim in Model)
+                {
+                    <tr>
+                        <td>@claim.ClaimId</td>
+                        <td>@claim.HoursWorked</td>
+                        <td>@claim.HourlyRate</td>
+                        <td>@claim.Status</td>
+                        <td>@claim.SubmittedDate.ToString("g")</td>
+                        <td>@(claim.HoursWorked * claim.HourlyRate)</td> 
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    
+    else if (Model != null)
+    {
+        <p>No claims found for the given Lecturer ID.</p>
+    }
+</div>

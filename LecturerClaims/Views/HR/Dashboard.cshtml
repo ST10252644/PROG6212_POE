@@ -1,0 +1,57 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    ViewData["Title"] = "HR Dashboard";
+}
+
+<div class="container">
+    <h2>HR Dashboard</h2>
+
+    <!-- Success or Error Messages -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+    }
+
+    <!-- Add Lecturer -->
+    <div class="mb-4">
+        <h3>Add Lecturer</h3>
+        <form asp-action="AddLecturer" method="post">
+            <input type="text" name="FirstName" placeholder="First Name" class="form-control mb-2" />
+            <input type="text" name="Surname" placeholder="Surname" class="form-control mb-2" />
+            <input type="email" name="Email" placeholder="Email" class="form-control mb-2" required />
+            <input type="number" step="0.01" name="HourlyRate" placeholder="Hourly Rate" class="form-control mb-2" required />
+            <button type="submit" class="btn btn-primary">Add Lecturer</button>
+        </form>
+    </div>
+
+    <!-- Add Manager -->
+    <div class="mb-4">
+        <h3>Add Manager</h3>
+        <form asp-action="AddManager" method="post">
+            <input type="text" name="FirstName" placeholder="First Name" class="form-control mb-2" />
+            <input type="text" name="Surname" placeholder="Surname" class="form-control mb-2" />
+            <input type="email" name="Email" placeholder="Email" class="form-control mb-2" />
+            <input type="text" name="CellNumber" placeholder="Cell Number" class="form-control mb-2" />
+            <button type="submit" class="btn btn-primary">Add Manager</button>
+        </form>
+    </div>
+
+    <!-- Add Coordinator -->
+    <div class="mb-4">
+        <h3>Add Coordinator</h3>
+        <form asp-action="AddCoordinator" method="post">
+            <input type="text" name="CoordinatorName" placeholder="Coordinator Name" class="form-control mb-2" />
+            <input type="text" name="Surname" placeholder="Surname" class="form-control mb-2" />
+            <input type="email" name="Email" placeholder="Email" class="form-control mb-2" />
+            <input type="text" name="CellNumber" placeholder="Cell Number" class="form-control mb-2" />
+            <button type="submit" class="btn btn-primary">Add Coordinator</button>
+        </form>
+    </div>
+</div>
+

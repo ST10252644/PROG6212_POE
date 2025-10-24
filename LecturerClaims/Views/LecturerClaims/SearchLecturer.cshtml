@@ -1,0 +1,56 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model LecturerClaims.Models.Lecturer
+
+@{
+    ViewData["Title"] = "Search Lecturer";
+}
+
+<div class="container">
+    <h1>Search for Lecturer</h1>
+
+    <!-- Form to enter the lecturer ID -->
+    <form method="get" asp-action="SearchLecturer" class="form-group">
+        <label for="lecturerId">Enter Lecturer ID:</label>
+        <input type="number" id="lecturerId" name="lecturerId" class="form-control" required />
+        <button type="submit" class="btn" style="margin-top: 20px;">Search</button>
+    </form>
+
+    <!-- Check if lecturer is found -->
+    @if (Model != null)
+    {
+        <h3>Lecturer Details</h3>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Lecturer ID</th>
+                    <th>First Name</th>
+                    <th>Surname</th>
+                    <th>Email</th>
+                    <th>Hourly Rate</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>@Model.LecturerId</td>
+                    <td>@Model.FirstName</td>
+                    <td>@Model.Surname</td>
+                    <td>@Model.Email</td>
+                    <td>@Model.HourlyRate</td>
+                    <td>
+                        <!-- Add Claim Button -->
+                        <a href="@Url.Action("AddClaim", new { lecturerId = Model.LecturerId })" class="btn btn-primary">Add Claim</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <p>No lecturer found with the given ID.</p>
+    }
+</div>

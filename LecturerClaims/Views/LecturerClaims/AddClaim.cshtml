@@ -1,0 +1,79 @@
+﻿@{
+    ViewData["Title"] = "Add Claim";
+}
+
+@model LecturerClaims.Models.Claim
+
+@{
+    var hourlyRate = ViewBag.HourlyRate;
+    var lecturerId = ViewBag.LecturerId;
+}
+
+<div class="container">
+    <h1>Add Claim</h1>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+    }
+
+    <form method="post" asp-action="AddClaim" enctype="multipart/form-data" class="form-group">
+        <input type="hidden" name="LecturerId" value="@ViewBag.LecturerId" />
+
+        <div class="form-group">
+            <label for="hourlyRate">Hourly Rate</label>
+            <input type="text" id="hourlyRate" class="form-control" value="@ViewBag.HourlyRate" readonly />
+        </div>
+
+        <div class="form-group">
+            <label for="hoursWorked">Hours Worked</label>
+            <input type="number" id="hoursWorked" name="HoursWorked" class="form-control" required />
+        </div>
+
+        <div class="form-group">
+            <label for="description">Description</label>
+            <textarea id="description" name="Description" class="form-control"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="supportingDocument">Supporting Document</label>
+            <input type="file" id="supportingDocument" name="SupportingDocument" class="form-control" />
+        </div>
+
+        <div class="form-group">
+            <label for="claimAmount">Claim Amount</label>
+            <input type="number" id="claimAmount" name="ClaimAmount" class="form-control" readonly />
+        </div>
+
+        
+        <button type="submit" class="btn btn-primary">Submit Claim</button>
+    </form>
+ 
+
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $("#hoursWorked").on("input", function () {
+                var hourlyRate = parseFloat($("#hourlyRate").val());
+                var hoursWorked = parseFloat($(this).val());
+
+                if (!isNaN(hourlyRate) && !isNaN(hoursWorked)) {
+                    var claimAmount = hourlyRate * hoursWorked;
+                    $("#claimAmount").val(claimAmount.toFixed(2));
+                } else {
+                    $("#claimAmount").val("");
+                }
+            });
+        });
+    </script>
+}

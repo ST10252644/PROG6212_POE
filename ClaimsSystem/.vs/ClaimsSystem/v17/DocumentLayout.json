@@ -1,0 +1,44 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\User\\OneDrive\\Documents\\GitHub\\bca2-prog6212-poe-submission-ST10252644\\ClaimsSystem\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{E9823EF9-C325-4C73-82D5-19EF4E7C33F1}|ClaimsSystem.rptproj|C:\\Users\\User\\OneDrive\\Documents\\GitHub\\bca2-prog6212-poe-submission-ST10252644\\ClaimsSystem\\Approvals.rdl||{420F4200-DD61-4785-81F3-52669CBC208E}",
+      "RelativeMoniker": "D:0:0:{E9823EF9-C325-4C73-82D5-19EF4E7C33F1}|ClaimsSystem.rptproj|solutionrelative:Approvals.rdl||{420F4200-DD61-4785-81F3-52669CBC208E}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 1,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedHeight": 463,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Approvals.rdl [Design]",
+              "DocumentMoniker": "C:\\Users\\User\\OneDrive\\Documents\\GitHub\\bca2-prog6212-poe-submission-ST10252644\\ClaimsSystem\\Approvals.rdl",
+              "RelativeDocumentMoniker": "Approvals.rdl",
+              "ToolTip": "C:\\Users\\User\\OneDrive\\Documents\\GitHub\\bca2-prog6212-poe-submission-ST10252644\\ClaimsSystem\\Approvals.rdl [Design]",
+              "RelativeToolTip": "Approvals.rdl [Design]",
+              "Icon": "00000000-0000-0000-0000-000000000000.000000|iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAKESURBVDhPY2QAgslSMifV2dhNQWx8gInhX9GKjx9WzHn//gVUCBX8//\u002BfBcpkkEtNYRD38oDysIM7HV0FLkePCHAxMs6a9O7dM6gwAjAyMjKDaC9evlSdwEBpdglxhufrNjB8uX4DBf948pRB1MWZgUNaip/t2w9RjkePuESZmW/e/fXrx4////\u002BBDYMCuAtB4Nu9\u002BwxPFi\u002BB8hCAXVycQTY2moGJnYOBV1dXS\u002B3nD3aBw4e/fPj7d83Bb9\u002BePv/z5xdUKTBYSACPFy5i\u002BPHiOYNUWJgyn5Jyfaq4hKc9N7e0IDMz3GEkGQgCz9euBwbLegajpUs42WXkumL4BULC\u002BflFodKkG/j/92\u002BGj\u002BcvMFyvqmZUKsrnkrSzT7Pj4s7IExaWBsmjhCEhIBHgx8CnpwdmM7GxMghZWTGwcHAqM7GzBb/bvh0Ujq1EufDvjx8Mbw4eAqYKJgZuZSUw5pSVZfhw6jQDt6YGg5CtndZ/BkY/kFqiXPjn40eG6xVVYDYzNxcDCw8vMA3/Y/j99h2DZmc7WBwGSA5DyaAgBtP1axiMly5h4JCRgYoiAIaBoDSn3d/LoDd9KoOouxtUFAFYeLgZOCQkgOrEGJhYMD2IYSALDw\u002BDqLMTgxjQMG4lRago8YCgl1mFhBgErSzBGMQmBAgaKGBizGC8ZBEYg9iEAMmRQghghOrPly8ZrlfXggP809WrDH8\u002Bf2G4WlwKlvt0\u002BQrDtwcPGH6\u002BeMnw788fsFp0gOJCLmAkSAQGMLAKCDAwAyNH0NwcXGyB2CAMYoPEQGyQGpBaLiUlqG4IgLvw\u002B9OnDHz6usB0FgAVIR6A9MIAvArQYOcwA4uQCW78/HEq99kTcwCkwMCocNDs7gAAAABJRU5ErkJggg==",
+              "WhenOpened": "2024-11-21T20:36:13.105Z",
+              "EditorCaption": " [Design]"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

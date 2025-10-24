@@ -1,0 +1,36 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model IEnumerable<LecturerClaims.Models.Manager>
+
+@{
+    ViewData["Title"] = "Manager Table";
+}
+
+<h2>Manager Table</h2>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Manager ID</th> <!-- Display Manager ID -->
+            <th>First Name</th> <!-- Display First Name -->
+            <th>Surname</th> <!-- Display Surname -->
+            <th>Email</th> <!-- Display Email -->
+            <th>Cell Number</th> <!-- Display Cell Number -->
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var manager in Model)
+        {
+            <tr>
+                <td>@manager.ManagerId</td> <!-- Display Manager ID -->
+                <td>@manager.FirstName</td> <!-- Display First Name -->
+                <td>@manager.Surname</td> <!-- Display Surname -->
+                <td>@manager.Email</td> <!-- Display Email -->
+                <td>@manager.CellNumber</td> <!-- Display Cell Number -->
+            </tr>
+        }
+    </tbody>
+</table>

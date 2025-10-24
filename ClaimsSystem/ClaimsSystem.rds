@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RptDataSource xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Name="ClaimsSystem">
+  <ConnectionProperties>
+    <Extension>SQL</Extension>
+    <ConnectString>Data Source=CHERIKA\SQLEXPRESS01;Initial Catalog=LecturerClaimsDB</ConnectString>
+  </ConnectionProperties>
+  <DataSourceID>145f9961-ead8-4ff2-a37f-6b90a71c87d0</DataSourceID>
+</RptDataSource>

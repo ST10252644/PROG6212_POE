@@ -1,0 +1,103 @@
+﻿@model IEnumerable<LecturerClaims.Models.Claim>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claims List</title>
+    <style>
+        table {
+            width: 100%; /* Full width of the container */
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px; /* Increased padding for better readability */
+            text-align: left;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+            /* Adjusting the width for each column */
+            th:nth-child(1), td:nth-child(1) {
+                width: 10%;
+            }
+            /* Claim ID */
+            th:nth-child(2), td:nth-child(2) {
+                width: 10%;
+            }
+            /* Lecturer ID */
+            th:nth-child(3), td:nth-child(3) {
+                width: 8%;
+            }
+            /* Hours Worked - shortened */
+            th:nth-child(4), td:nth-child(4) {
+                width: 8%;
+            }
+            /* Hourly Rate - shortened */
+            th:nth-child(5), td:nth-child(5) {
+                width: 15%; /* Fixed width for Supporting Document */
+                max-width: 100px; /* Limit the max width */
+                overflow: hidden; /* Hide overflow */
+                text-overflow: ellipsis; /* Add ellipsis for overflow text */
+                white-space: nowrap; /* Prevent line breaks */
+            }
+
+            th:nth-child(6), td:nth-child(6) {
+                width: 10%;
+            }
+            /* Status */
+            th:nth-child(7), td:nth-child(7) {
+                width: 15%;
+            }
+            /* Submitted Date */
+            th:nth-child(8), td:nth-child(8) {
+                width: 24%;
+            }
+        /* Description - increased */
+
+        .table-container {
+            overflow-x: auto; /* Allow horizontal scrolling if needed */
+        }
+    </style>
+</head>
+<body>
+    <h1>Claims List</h1>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Claim ID</th>
+                    <th>Lecturer ID</th>
+                    <th>Hours Worked</th>
+                    <th>Hourly Rate</th>
+                    <th>Supporting Document</th>
+                    <th>Status</th>
+                    <th>Submitted Date</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var claim in Model)
+                {
+                    <tr>
+                        <td>@claim.ClaimId</td>
+                        <td>@claim.LecturerId</td>
+                        <td>@claim.HoursWorked</td>
+                        <td>@claim.HourlyRate</td>
+                        <td title="@claim.SupportingDocument">@claim.SupportingDocument</td> <!-- Add title for full document name -->
+                        <td>@claim.Status</td>
+                        <td>@claim.SubmittedDate</td>
+                        <td>@claim.Description</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

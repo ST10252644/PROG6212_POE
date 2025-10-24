@@ -1,0 +1,57 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model LecturerClaims.Models.GenerateInvoicesViewModel
+
+<h2>Unpaid Invoices</h2>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Lecturer ID</th>
+            <th>Total Claim Amount</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.UnpaidClaims)
+        {
+            <tr>
+                <td>@item.LecturerId</td>
+                <td>@item.ClaimAmount.ToString("C")</td> <!-- Display individual claim amount -->
+                <td>
+                    <form asp-action="PayLecturer" method="post">
+                        <input type="hidden" name="lecturerId" value="@item.LecturerId" />
+                        <button type="submit" class="btn btn-success">Pay</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<h2>Paid Invoices</h2>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Invoice ID</th>
+            <th>Lecturer ID</th>
+            <th>Total Claim Amount</th>
+            <th>Generated Date</th>
+            <th>Payment Date</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.PaidInvoices)
+        {
+            <tr>
+                <td>@item.InvoiceId</td>
+                <td>@item.LecturerId</td>
+                <td>@item.TotalClaimAmount.ToString("C")</td>
+                <td>@item.GeneratedDate.ToString("yyyy-MM-dd")</td>
+                <td>@item.PaymentDate?.ToString("yyyy-MM-dd")</td>
+            </tr>
+        }
+    </tbody>
+</table>

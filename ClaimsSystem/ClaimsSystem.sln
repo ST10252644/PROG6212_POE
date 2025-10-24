@@ -1,0 +1,30 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.10.34916.146
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{F14B399A-7131-4C87-9E4B-1186C45EF12D}") = "ClaimsSystem", "ClaimsSystem.rptproj", "{E9823EF9-C325-4C73-82D5-19EF4E7C33F1}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Default = Debug|Default
+		DebugLocal|Default = DebugLocal|Default
+		Release|Default = Release|Default
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{E9823EF9-C325-4C73-82D5-19EF4E7C33F1}.Debug|Default.ActiveCfg = Debug
+		{E9823EF9-C325-4C73-82D5-19EF4E7C33F1}.Debug|Default.Build.0 = Debug
+		{E9823EF9-C325-4C73-82D5-19EF4E7C33F1}.Debug|Default.Deploy.0 = Debug
+		{E9823EF9-C325-4C73-82D5-19EF4E7C33F1}.DebugLocal|Default.ActiveCfg = DebugLocal
+		{E9823EF9-C325-4C73-82D5-19EF4E7C33F1}.DebugLocal|Default.Build.0 = DebugLocal
+		{E9823EF9-C325-4C73-82D5-19EF4E7C33F1}.Release|Default.ActiveCfg = Release
+		{E9823EF9-C325-4C73-82D5-19EF4E7C33F1}.Release|Default.Build.0 = Release
+		{E9823EF9-C325-4C73-82D5-19EF4E7C33F1}.Release|Default.Deploy.0 = Release
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {310CDC30-CF97-45E3-8B7E-37F8CAEFBDE2}
+	EndGlobalSection
+EndGlobal
